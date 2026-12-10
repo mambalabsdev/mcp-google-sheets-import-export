@@ -1,0 +1,47 @@
+{
+  "name": "mamba-google-sheets-import-export",
+  "displayName": "Google Sheets Import and Export",
+  "version": "1.0.4",
+  "description": "MCP server for Google Sheets Import and Export. Read a Google Sheet into rows or write rows into a sheet, on your own Google credentials. Runs on Apify.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/google-sheets-import-export",
+  "repository": "https://github.com/mambalabsdev/mcp-google-sheets-import-export",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "google sheets",
+    "spreadsheet",
+    "export dataset",
+    "import csv",
+    "sheets api"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/google-sheets-import-export",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-google-sheets-import-export/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-google-sheets-import-export": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-google-sheets-import-export@1.0.4"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
