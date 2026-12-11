@@ -91,6 +91,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `oauth_client_id` | string | no | The client ID that issued the refresh token. |
 | `oauth_client_secret` | string | no | The client secret that issued the refresh token. |
 | `oauth_access_token` | string | no | Instead of the above: a current OAuth access token with the spreadsheets scope. It expires in about an hour, so it suits a single run. |
+| `profile_columns` | boolean | no | Read mode only. Yes adds column_profile_json to the run summary row: for each column of the rows delivered, the filled cell count, the share filled, the most common value type (number, boolean, date, email, url, or text) and its share, and the distinct value count. No extra charge. |
 | `max_charge_usd` | string | no | Optional. The run stops before a charge that would pass this amount, and never writes a block of rows it could not charge. Summary rows are always returned. |
 
 ## Pricing

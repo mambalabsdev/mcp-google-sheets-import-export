@@ -16,7 +16,7 @@ const ACTOR_REQUIRED = [];
 // Every input the live actor exposes to a buyer must be exposed by the tool.
 // Hidden schema fields are excluded by rule: source_tag is the landing page
 // attribution tag the actor sets for itself, not something a caller supplies.
-const ACTOR_INPUTS = ["columns","dataset_id","header_row","key_column","max_charge_usd","max_rows","mode","oauth_access_token","oauth_client_id","oauth_client_secret","oauth_refresh_token","range","rows","service_account_json","sheet","spreadsheet","value_input"];
+const ACTOR_INPUTS = ["columns","dataset_id","header_row","key_column","max_charge_usd","max_rows","mode","oauth_access_token","oauth_client_id","oauth_client_secret","oauth_refresh_token","profile_columns","range","rows","service_account_json","sheet","spreadsheet","value_input"];
 // The actor takes no key of any kind.
 
 // Speak MCP over stdio to the built server and return the tools/list result.
