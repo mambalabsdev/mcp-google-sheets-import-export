@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs Google Sheets Import and Export actor on Apify. Google Sheets in and out of Apify, on your own Google credentials.
 
+![Google Sheets Import and Export output sample](docs/screenshots/google-sheets-import-export.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
