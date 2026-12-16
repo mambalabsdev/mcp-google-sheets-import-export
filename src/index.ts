@@ -211,11 +211,11 @@ server.registerTool(
   {
     title: "Read or write a Google Sheet",
     description:
-      "Read a Google Sheet into rows, or write rows into a Google Sheet. Modes: read (one row per sheet row, keyed by the header row), append, replace (clear the tab, then write), and upsert (update rows whose key_column value already exists, add the rest). Writes need the buyer's own Google credential: a service account key JSON with the sheet shared to its client_email, or an OAuth refresh token with its client, or an OAuth access token. A sheet shared as anyone with the link reads with no credential. Pay per event on Apify: 0.01 USD per block of up to 100 rows written, 0.005 USD per block of up to 100 rows read.",
+      "Read a Google Sheet into rows, or write rows into a Google Sheet. Modes: read (one row per sheet row, keyed by the header row), append, replace (clear the tab, then write), and upsert (update rows whose key_column value already exists, add the rest). Writes need the buyer's own Google credential: a service account key JSON with the sheet shared to its client_email, or an OAuth refresh token with its client, or an OAuth access token. Every credential is passed as run input to the Apify actor and kept with the run under your Apify account's data retention. The replace mode clears the tab and upsert overwrites rows, so a write call can change or wipe sheet data. A sheet shared as anyone with the link reads with no credential. Pay per event on Apify: 0.01 USD per block of up to 100 rows written, 0.005 USD per block of up to 100 rows read.",
     annotations: {
       title: "Read or write a Google Sheet",
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: true,
     },
@@ -231,10 +231,10 @@ server.registerTool(
       key_column: z.string().optional().describe("Upsert mode. The column whose value identifies a row, for example email or url. A row whose value is already in that column is overwritten in place; the rest are added. Rows with no value in it are skipped."),
       value_input: z.enum(["raw","user_entered"]).optional().describe("raw (default): every value is stored exactly as given, so text starting with = is not run as a formula. user_entered: Google parses values as if typed, so formulas run and dates and numbers are converted."),
       max_rows: z.number().optional().describe("Most rows to read or write in this run, 1 to 1,000,000 (default 100,000)."),
-      service_account_json: z.string().optional().describe("Your own service account key file, pasted whole. Share the spreadsheet with its client_email as an Editor (Viewer to read). It is sent only to Google and is never stored, logged, or written to a row."),
+      service_account_json: z.string().optional().describe("Your own service account key file, pasted whole. Share the spreadsheet with its client_email as an Editor (Viewer to read). It is passed as run input to the Apify actor, which uses it only to call the Google Sheets API and never writes it to a row. Apify keeps run input with the run under your Apify account's data retention, so use a key that can reach only the sheets you share with it, and rotate it when you are done."),
       oauth_refresh_token: z.string().optional().describe("Instead of a service account: a refresh token from your own Google OAuth client with the spreadsheets scope. Needs oauth_client_id and oauth_client_secret from the same client."),
       oauth_client_id: z.string().optional().describe("The client ID that issued the refresh token."),
-      oauth_client_secret: z.string().optional().describe("The client secret that issued the refresh token."),
+      oauth_client_secret: z.string().optional().describe("The client secret that issued the refresh token. Like every credential here, it is passed as run input to the Apify actor and kept with the run under your Apify account's data retention."),
       oauth_access_token: z.string().optional().describe("Instead of the above: a current OAuth access token with the spreadsheets scope. It expires in about an hour, so it suits a single run."),
       profile_columns: z.boolean().optional().describe("Read mode only. Yes adds column_profile_json to the run summary row: for each column of the rows delivered, the filled cell count, the share filled, the most common value type (number, boolean, date, email, url, or text) and its share, and the distinct value count. No extra charge."),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before a charge that would pass this amount, and never writes a block of rows it could not charge. Summary rows are always returned."),
